@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bloc Multiusos</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1>Hola Amor 🫶</h1>
+            <p>Tengo algo especial para ti...</p>
+            <button id="enterBtn">Abrir Bloc</button>
+        </div>
+    </div>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container" id="main-content" style="opacity: 0; transition: opacity 2s;">
+        
+        <header class="glass-panel">
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="date" id="date">...</div>
+        </header>
+
+        <section class="glass-panel main-message">
+            <h1>Para ti mi amor ❤️</h1>
+            <br>
+            <p style="font-style: italic; font-size: 1.1rem; line-height: 1.6;">
+                "Te amo sin saber cómo, ni cuándo, ni de dónde,<br>
+                te amo directamente sin problemas ni orgullo:<br>
+                así te amo porque no sé amar de otra manera."
+            </p>
+            <br>
+            <p style="font-size: 0.9rem; color: #d63384;">— Pablo Neruda</p>
+        </section>
+
+        <section class="glass-panel">
+            <h3>Nuestros hermosos momentos vividos 💕</h3>
+            <div class="static-gallery" id="staticGallery">
+                </div>
+        </section>
+
+        <section class="glass-panel">
+            <h3>Música de Fondo</h3>
+            <div class="controls">
+                <select id="songSelect">
+                    </select>
+                <input type="file" id="uploadMusic" accept="audio/*" hidden>
+                <button class="btn-icon" onclick="document.getElementById('uploadMusic').click()">
+                    <i class="fas fa-upload"></i>
+                </button>
+            </div>
+            <audio id="audioPlayer" controls loop>
+                <source src="" type="audio/mp3">
+            </audio>
+            <p id="musicStatus" class="status-text">Reproduciendo...</p>
+        </section>
+
+        <section class="glass-panel">
+            <h3>Nuevos Recuerdos</h3>
+            <p style="font-size: 0.8rem; margin-bottom: 10px;">Lo que subas aquí se guardará en tu celular.</p>
+            <label for="mediaUpload" class="btn full-width">
+                <i class="fas fa-camera"></i> Subir Foto/Video
+            </label>
+            <input id="mediaUpload" type="file" accept="image/*,video/*" multiple hidden/>
+            <div class="media-grid" id="mediaGrid"></div>
+        </section>
+
+        <section class="glass-panel">
+            <h3>💌 Poemas</h3>
+            <textarea id="poemInput" placeholder="Escribe un verso..."></textarea>
+            <button class="btn full-width" id="savePoemBtn">Guardar</button>
+            <div id="poemsList" class="list-container"></div>
+        </section>
+
+        <section class="glass-panel">
+            <h3>📝 Notas</h3>
+            <div class="input-group">
+                <input type="text" id="noteInput" placeholder="Nota rápida...">
+                <button class="btn-icon" id="addNoteBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div id="notesList" class="list-container"></div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

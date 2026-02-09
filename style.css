@@ -1,0 +1,290 @@
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --primary: #d62828;       /* Rojo Pasión */
+    --primary-hover: #b01e1e; /* Rojo más oscuro para hover */
+    --secondary: #ffadad;     /* Rosa suave */
+    --bg-gradient: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+    --glass: rgba(255, 255, 255, 0.75); /* Cristal más opaco para mejor lectura */
+    --glass-border: rgba(255, 255, 255, 0.9);
+    --text: #590d22;          /* Texto oscuro rojizo */
+    --shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 60px; /* Espacio al final para scroll */
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. PANTALLA DE BIENVENIDA (OVERLAY)
+   ========================================= */
+#welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(89, 13, 34, 0.4); /* Fondo oscuro semitransparente */
+    backdrop-filter: blur(10px);       /* Efecto borroso potente */
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.welcome-content {
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.welcome-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+#enterBtn {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(214, 40, 40, 0.4);
+    animation: pulse 2s infinite; /* Latido */
+    transition: transform 0.2s;
+}
+
+#enterBtn:active { transform: scale(0.95); }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(214, 40, 40, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0); }
+}
+
+/* =========================================
+   3. ESTRUCTURA PRINCIPAL
+   ========================================= */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 95%;
+    max-width: 500px; /* Ancho optimizado para móvil */
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Panel estilo cristal */
+.glass-panel {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.glass-panel:hover {
+    transform: translateY(-3px); /* Pequeña elevación al tocar */
+}
+
+h1 { color: var(--primary); font-size: 1.8rem; margin-bottom: 5px; }
+h3 {
+    margin-bottom: 20px;
+    color: var(--text);
+    border-bottom: 3px solid var(--secondary);
+    display: inline-block;
+    padding-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   4. COMPONENTES DE INTERFAZ
+   ========================================= */
+/* Botones Generales */
+.btn, .btn-icon {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.btn:hover, .btn-icon:hover { background: var(--primary-hover); }
+.full-width { display: block; width: 100%; text-align: center; margin-top: 10px; }
+
+/* Inputs de Texto */
+textarea, input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid #ffccd5;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+textarea:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+/* Reloj */
+.clock { font-size: 3rem; font-weight: 800; color: var(--primary); letter-spacing: -1px; }
+.date { font-size: 1rem; color: #777; font-weight: 500; }
+
+/* =========================================
+   5. REPRODUCTOR DE MÚSICA (Select Mejorado)
+   ========================================= */
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* El Select Personalizado que pediste */
+.controls select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    background-color: white;
+    border: 2px solid var(--secondary);
+    border-radius: 50px; /* Redondo completo */
+    padding: 12px 40px 12px 20px;
+    font-size: 1rem;
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d62828' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+audio {
+    width: 100%;
+    height: 40px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+/* =========================================
+   6. GALERÍAS Y MULTIMEDIA
+   ========================================= */
+/* Galería Estática (Tus fotos) - Efecto Polaroid */
+.static-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 10px;
+}
+.static-photo {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 4px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+    transition: transform 0.3s;
+}
+.static-photo:nth-child(even) { transform: rotate(3deg); }
+.static-photo:hover { transform: scale(1.05) rotate(0deg); z-index: 5; }
+
+/* Galería Dinámica (Subidas por ella) */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+.media-item {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   7. SECCIONES DE CONTENIDO (Poemas/Notas)
+   ========================================= */
+.poem-text {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: #4a0415;
+}
+.author { font-weight: bold; margin-top: 10px; color: var(--primary); }
+
+.list-container {
+    text-align: left;
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.list-container > div {
+    /* Estilo de cada tarjeta guardada */
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border-left: 4px solid var(--secondary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+/* =========================================
+   8. FONDO DE CORAZONES
+   ========================================= */
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: rgba(255, 77, 109, 0.4);
+    animation: floatUp 6s linear forwards; /* Forwards para que desaparezcan al final */
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
